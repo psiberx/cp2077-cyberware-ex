@@ -1,17 +1,17 @@
 import CyberwareEx.*
 
 @addMethod(EquipmentSystemPlayerData)
-public func HasTaggedItem(equipArea: gamedataEquipmentArea, requiredTag: CName) -> Bool {
+public const func HasTaggedItem(equipArea: gamedataEquipmentArea, requiredTag: CName) -> Bool {
     return ItemID.IsValid(this.GetTaggedItem(equipArea, [requiredTag]));
 }
 
 @addMethod(EquipmentSystemPlayerData)
-public func GetTaggedItem(equipArea: gamedataEquipmentArea, requiredTag: CName) -> ItemID {
+public const func GetTaggedItem(equipArea: gamedataEquipmentArea, requiredTag: CName) -> ItemID {
     return this.GetTaggedItem(equipArea, [requiredTag]);
 }
 
 @addMethod(EquipmentSystemPlayerData)
-public func GetTaggedItem(equipArea: gamedataEquipmentArea, requiredTags: array<CName>) -> ItemID {
+public const func GetTaggedItem(equipArea: gamedataEquipmentArea, requiredTags: array<CName>) -> ItemID {
     let equipAreaIndex = this.GetEquipAreaIndex(equipArea);
     let numSlots = ArraySize(this.m_equipment.equipAreas[equipAreaIndex].equipSlots);
     let slotIndex = 0;
@@ -251,9 +251,15 @@ public final static func UpdateArmSlot(owner: ref<gamePuppet>, itemToDraw: ItemI
 
         EquipmentSystemPlayerData.ForceQualityAndDuplicateStatsShard(owner, meleeWareID, holsteredArmsID);
 
-        if !equipmentData.IsEquipped(holsteredArmsID) {
-            equipmentData.EquipItem(holsteredArmsID, false, false);
-        }
+        if !equipHolsteredItem {
+			if !TweakDBInterface.GetItemRecord(ItemID.GetTDBID(itemToDraw)).TagsContains(n"base_fists") {
+				equipmentData.UnequipItem(holsteredArmsID);
+			}
+		} else {
+			if !transactionSystem.HasItemInSlot(owner, t"AttachmentSlots.RightArm", holsteredArmsID) {
+				equipmentData.EquipItem(holsteredArmsID, false, false);
+			}
+		}
     } else {
         equipmentData.UnequipItem(equipmentData.GetEquipAreaIndex(gamedataEquipmentArea.RightArm), 0, true);
     }

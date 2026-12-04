@@ -50,37 +50,48 @@ public abstract class CyberwareConfig {
         ])
     ];
 
-    public static func ExtendedSlotExpansions() -> array<ExpansionArea> = [
-        ExpansionArea.Create(gamedataEquipmentArea.SystemReplacementCW, [
+    public static func ExtendedSlotExpansions() -> array<ExpansionArea> {
+        let systemReplacement = ExpansionArea.Create(gamedataEquipmentArea.SystemReplacementCW, [
             ExpansionSlot.Create(gamedataNewPerkType.Tech_Central_Milestone_3, 3),
             ExpansionSlot.Create(gamedataNewPerkType.Tech_Master_Perk_3, 1)
-        ]),
-        ExpansionArea.Create(gamedataEquipmentArea.FrontalCortexCW, [
+        ]);
+        let frontalCortex = ExpansionArea.Create(gamedataEquipmentArea.FrontalCortexCW, [
             ExpansionSlot.Create(gamedataNewPerkType.Intelligence_Central_Milestone_3, 1),
             ExpansionSlot.Create(gamedataNewPerkType.Intelligence_Central_Milestone_3, 2)
-        ]),
-        ExpansionArea.Create(gamedataEquipmentArea.CardiovascularSystemCW, [
+        ]);
+        let cardiovascularSystem = ExpansionArea.Create(gamedataEquipmentArea.CardiovascularSystemCW, [
             ExpansionSlot.Create(gamedataNewPerkType.Body_Central_Perk_1_4, 1)
-        ]),
-        ExpansionArea.Create(gamedataEquipmentArea.NervousSystemCW, [
+        ]);
+        let nervousSystem = ExpansionArea.Create(gamedataEquipmentArea.NervousSystemCW, [
             ExpansionSlot.Create(gamedataNewPerkType.Tech_Central_Milestone_3, 2)
-        ]),
-        ExpansionArea.Create(gamedataEquipmentArea.IntegumentarySystemCW, [
+        ]);
+        let integumentarySystem = ExpansionArea.Create(gamedataEquipmentArea.IntegumentarySystemCW, [
             ExpansionSlot.Create(gamedataNewPerkType.Tech_Central_Milestone_3, 1),
             ExpansionSlot.Create(gamedataNewPerkType.Tech_Central_Perk_3_3, 1)
-        ]),
-        ExpansionArea.Create(gamedataEquipmentArea.ArmsCW, [
+        ]);
+        let arms = ExpansionArea.Create(gamedataEquipmentArea.ArmsCW, [
             ExpansionSlot.Create(gamedataNewPerkType.Tech_Central_Perk_3_2, 1)
-        ]),
-        ExpansionArea.Create(gamedataEquipmentArea.HandsCW, [
+        ]);
+        let hands = ExpansionArea.Create(gamedataEquipmentArea.HandsCW, [
             ExpansionSlot.Create(gamedataNewPerkType.Tech_Central_Perk_3_2, 1)
-        ]),
-        ExpansionArea.Create(gamedataEquipmentArea.LegsCW, [
+        ]);
+        let legs = ExpansionArea.Create(gamedataEquipmentArea.LegsCW, [
             ExpansionSlot.Create(gamedataNewPerkType.Reflexes_Central_Perk_1_3, 1),
             ExpansionSlot.Create(gamedataNewPerkType.Reflexes_Central_Perk_1_3, 1),
             ExpansionSlot.Create(gamedataNewPerkType.Reflexes_Central_Perk_1_3, 1)
-        ])
-    ];
+        ]);
+
+        return [
+            systemReplacement,
+            frontalCortex,
+            cardiovascularSystem,
+            nervousSystem,
+            integumentarySystem,
+            arms,
+            hands,
+            legs
+        ];
+    }
 
     public static func Attachments() -> array<AttachmentSlot> = [
         AttachmentSlot.Create(n"CyberwareSlots.Berserk", n"Berserk"),

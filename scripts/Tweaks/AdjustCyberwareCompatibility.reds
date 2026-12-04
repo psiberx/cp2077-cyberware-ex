@@ -17,7 +17,8 @@ class AdjustCyberwareCompatibility extends ScriptableTweak {
                     }
                     for attachmentSlot in attachmentSlots {
                         if Equals(cyberwareType, attachmentSlot.cyberwareType) {
-                            TweakDBManager.SetFlat(record.GetID() + t".placementSlots", [attachmentSlot.slotID]);
+                            let newPlacementSlots = [attachmentSlot.slotID];
+                            TweakDBManager.SetFlat(record.GetID() + t".placementSlots", newPlacementSlots);
                             TweakDBManager.UpdateRecord(record.GetID());
                             break;
                         }
